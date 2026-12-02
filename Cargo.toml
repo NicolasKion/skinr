@@ -13,7 +13,7 @@ dotenvy = "0.15"
 futures-util = "0.3"
 image = { version = "0.25", default-features = false, features = ["png"] }
 # EVE SSO access tokens are RS256 JWTs, checked against CCP's JWKS.
-jsonwebtoken = { version = "11", features = ["rust_crypto"] }
+jsonwebtoken = { version = "12", features = ["rust_crypto"] }
 png = "0.18.1"
 rand = "0.10"
 reqwest = { version = "0.13", default-features = false, features = [
