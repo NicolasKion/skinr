@@ -8,7 +8,7 @@ default-run = "skinr"
 
 [dependencies]
 axum = "0.8"
-base64 = "0.22"
+base64 = "0.23"
 dotenvy = "0.15"
 futures-util = "0.3"
 image = { version = "0.25", default-features = false, features = ["png"] }
