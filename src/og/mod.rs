@@ -196,11 +196,12 @@ impl Og {
 /// When the SVG the card builder wrote does not parse or the PNG does not
 /// encode: both are bugs in this module, not bad input.
 fn rasterize(document: &str) -> Vec<u8> {
-    let options = usvg::Options {
-        fontdb: fonts::fonts().database(),
-        ..usvg::Options::default()
+    let resolvers = usvg::Resolvers {
+        font: fonts::fonts().resolver(),
+        ..usvg::Resolvers::default()
     };
-    let tree = usvg::Tree::from_str(document, &options).expect("a card is valid SVG");
+    let tree = usvg::Tree::from_str(document, &usvg::Options::default(), &resolvers)
+        .expect("a card is valid SVG");
     let mut pixmap = tiny_skia::Pixmap::new(WIDTH, HEIGHT).expect("the card size is not zero");
     resvg::render(&tree, tiny_skia::Transform::default(), &mut pixmap.as_mut());
     pixmap.encode_png().expect("a card encodes as PNG")

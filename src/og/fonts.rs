@@ -2,9 +2,9 @@
 //! system fonts are off, so these are the only faces a card can resolve and
 //! it comes out the same on every machine.
 
-use std::sync::{Arc, OnceLock};
+use std::sync::OnceLock;
 
-use resvg::usvg::fontdb;
+use resvg::usvg::{FontdbResolver, fontdb};
 
 /// Small type: eyebrows, captions.
 const MEDIUM: &[u8] = include_bytes!("../../assets/fonts/Inter-Medium.ttf");
@@ -56,15 +56,15 @@ impl LoadedFace {
 }
 
 pub struct Fonts {
-    database: Arc<fontdb::Database>,
+    resolver: FontdbResolver,
     medium: LoadedFace,
     semi_bold: LoadedFace,
     display_bold: LoadedFace,
 }
 
 impl Fonts {
-    pub fn database(&self) -> Arc<fontdb::Database> {
-        Arc::clone(&self.database)
+    pub fn resolver(&self) -> &FontdbResolver {
+        &self.resolver
     }
 
     pub fn face(&self, face: Face) -> &LoadedFace {
@@ -85,7 +85,7 @@ pub fn fonts() -> &'static Fonts {
         let semi_bold = load(&mut database, SEMI_BOLD);
         let display_bold = load(&mut database, DISPLAY_BOLD);
         Fonts {
-            database: Arc::new(database),
+            resolver: FontdbResolver::new(move || database),
             medium,
             semi_bold,
             display_bold,
