@@ -22,7 +22,8 @@
 <div
   class="backdrop pointer-events-none fixed inset-0 z-0 overflow-hidden"
   style:opacity={docked ? 0 : 1 - stage.dim}
-  style:transform="translate({placement.x * 100}vw, {(placement.y ?? 0) * 100}svh) scale({placement.scale})"
+  style:transform="translate({placement.x * 100}vw, {(placement.y ?? 0) *
+  100}svh) scale({placement.scale})"
 >
   <div
     class="absolute inset-0"

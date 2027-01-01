@@ -29,14 +29,18 @@
       class="underline decoration-foreground/25 underline-offset-4 hover:decoration-current"
       class:font-bold={segment.bold}
       class:italic={segment.italic}
-      style:color={segment.color}>{@render words(segment.text)}</a
+      style:color={segment.color}
     >
+      {@render words(segment.text)}
+    </a>
   {:else}
     <span
       class:font-bold={segment.bold}
       class:italic={segment.italic}
       class:underline={segment.underline}
-      style:color={segment.color}>{@render words(segment.text)}</span
+      style:color={segment.color}
     >
+      {@render words(segment.text)}
+    </span>
   {/if}
 {/each}
