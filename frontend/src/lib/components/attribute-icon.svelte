@@ -12,7 +12,10 @@
 </script>
 
 {#if failed}
-  <span class="inline-block shrink-0 {className}" style:width="{size}px" style:height="{size}px"
+  <span
+    class="inline-block shrink-0 {className}"
+    style:width="{size}px"
+    style:height="{size}px"
   ></span>
 {:else}
   <img

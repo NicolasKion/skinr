@@ -76,7 +76,9 @@
                 <span
                   class="glass absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[0.65rem] font-medium"
                 >
-                  <span class="size-1.5 rounded-full" style:background={badge.color ?? 'white'}
+                  <span
+                    class="size-1.5 rounded-full"
+                    style:background={badge.color ?? 'white'}
                   ></span>
                   {badge.name}
                 </span>
@@ -85,7 +87,8 @@
           </div>
           <p class="mt-3 truncate text-sm font-medium">{other.name}</p>
           <p class="truncate text-xs text-muted-foreground">
-            {#if showClass}{groupNames.get(other.group_id) ?? ''} ·
+            {#if showClass}
+              {groupNames.get(other.group_id) ?? ''} ·
             {/if}{builderOf(other)}
           </p>
         </a>

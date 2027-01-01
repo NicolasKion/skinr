@@ -171,9 +171,9 @@
 
       {#if mine.unavailable.length}
         <p class="reveal mb-12 max-w-2xl text-sm text-muted-foreground">
-          ESI could not tell us your {mine.unavailable
-            .map((part) => UNAVAILABLE_NAMES[part] ?? part)
-            .join(', ')} right now. The rest is below; try again in a few minutes.
+          ESI could not tell us your
+          {mine.unavailable.map((part) => UNAVAILABLE_NAMES[part] ?? part).join(', ')} right now.
+          The rest is below; try again in a few minutes.
         </p>
       {/if}
 
@@ -219,9 +219,9 @@
               onselect={() => pick(design)}
             >
               {#if license.activated}<span class="text-foreground">Applied</span>{/if}
-              {#if license.activated && license.unactivated}<span class="mx-1 text-foreground/25"
-                  >·</span
-                >{/if}
+              {#if license.activated && license.unactivated}
+                <span class="mx-1 text-foreground/25">·</span>
+              {/if}
               {#if license.unactivated}{license.unactivated} in your hangar{/if}
             </DesignTile>
           {/each}
@@ -245,9 +245,9 @@
               onselect={() => pick(design)}
             >
               {#if design.listings}
-                {design.listings} on sale{#if design.min_price_plex !== null}, from {price(
-                    design.min_price_plex,
-                  )}{/if}
+                {design.listings} on sale{#if design.min_price_plex !== null}
+                  , from {price(design.min_price_plex)}
+                {/if}
               {:else}
                 Not on sale
               {/if}
@@ -272,11 +272,12 @@
               selected={picked.design?.id === design.id}
               onselect={() => pick(design)}
             >
-              <span class:text-foreground={listing.state === 'listed'}
-                >{listingState(listing.state)}</span
-              >
+              <span class:text-foreground={listing.state === 'listed'}>
+                {listingState(listing.state)}
+              </span>
               · {listing.quantity} left{#if listing.price_plex !== null}
-                · {price(listing.price_plex)}{/if}
+                · {price(listing.price_plex)}
+              {/if}
               · {audienceOf(listing)}
               {#if listing.state === 'listed'}· until {date.format(new Date(listing.expires))}{/if}
             </DesignTile>
@@ -301,7 +302,8 @@
               onselect={() => pick(design)}
             >
               {offerNote(offer)}{#if offer.price_plex !== null}
-                · {price(offer.price_plex)}{/if}
+                · {price(offer.price_plex)}
+              {/if}
             </DesignTile>
           {/each}
         {/snippet}
@@ -317,9 +319,9 @@
         <section class="reveal mb-16">
           <div class="mb-5 flex items-baseline gap-3">
             <h2 class="text-2xl font-semibold tracking-tight">Components</h2>
-            <span class="text-sm text-muted-foreground tabular-nums"
-              >{mine.component_licenses.length}</span
-            >
+            <span class="text-sm text-muted-foreground tabular-nums">
+              {mine.component_licenses.length}
+            </span>
           </div>
           <p class="mb-6 max-w-xl text-sm text-muted-foreground">
             The nanocoatings and patterns you can sequence new designs with.
@@ -337,13 +339,14 @@
                   ></span>
                 {/if}
                 <span class="min-w-0">
-                  <span class="block truncate font-medium"
-                    >{component?.name ?? `Component ${license.component_id}`}</span
-                  >
+                  <span class="block truncate font-medium">
+                    {component?.name ?? `Component ${license.component_id}`}
+                  </span>
                   <span class="block truncate text-xs text-muted-foreground">
                     {[component?.finish, license.type === 'pattern' ? 'Pattern' : 'Nanocoating']
                       .filter(Boolean)
-                      .join(' ')} · {componentRuns(license.runs)}
+                      .join(' ')}
+                    · {componentRuns(license.runs)}
                   </span>
                 </span>
               </li>

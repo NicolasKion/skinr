@@ -157,7 +157,12 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2">
-        {#each [['dark', info?.dark], ['light', info?.light]] as [theme, url] (theme)}
+        {#each
+          [
+            ['dark', info?.dark],
+            ['light', info?.light],
+          ] as [theme, url] (theme)
+        }
           <figure
             class="{theme === 'dark'
               ? 'theme-dark'

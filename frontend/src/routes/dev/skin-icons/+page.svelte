@@ -39,8 +39,10 @@
             {:else}
               <span
                 class="grid place-items-center text-xs text-muted-foreground"
-                style:width="{size}px">no colors</span
+                style:width="{size}px"
               >
+                no colors
+              </span>
             {/if}
           </div>
           <figcaption class="mt-1.5 truncate text-xs text-muted-foreground">

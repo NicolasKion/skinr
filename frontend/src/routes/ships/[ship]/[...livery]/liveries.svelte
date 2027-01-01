@@ -59,13 +59,14 @@
   {/snippet}
   <p class="reveal eyebrow mb-4" style:color={tint}>Skins</p>
   <h2 class="reveal display mb-4 text-[clamp(2.25rem,4vw,3.5rem)]">
-    <span class="text-sheen"
-      >{livery.options.length + skinrs.designs.length} looks. Try them on.</span
-    >
+    <span class="text-sheen">
+      {livery.options.length + skinrs.designs.length} looks. Try them on.
+    </span>
   </h2>
   <p class="reveal mb-10 max-w-md text-muted-foreground">
-    Every skin CCP makes for the {ship.name}{#if skinrs.designs.length}, and every design capsuleers
-      have up for sale on the Paragon Hub{/if}. See it on the hull before you spend a single PLEX.
+    Every skin CCP makes for the {ship.name}{#if skinrs.designs.length}
+      , and every design capsuleers have up for sale on the Paragon Hub
+    {/if}. See it on the hull before you spend a single PLEX.
   </p>
 
   <!-- The look on the ship, from either rail. -->
@@ -80,11 +81,15 @@
     </div>
     <p class="mt-1 truncate text-sm text-muted-foreground">
       {#if design}
-        SKINR by <a
+        SKINR by
+        <a
           href={designerHref(design.creator)}
           class="text-foreground underline-offset-4 hover:underline"
-          >{design.creator.name ?? 'a capsuleer'}</a
-        >{#if design.min_price_plex !== null}{` · from ${plex.format(design.min_price_plex)} PLEX`}{/if}
+        >
+          {design.creator.name ?? 'a capsuleer'}
+        </a>{#if design.min_price_plex !== null}
+          {` · from ${plex.format(design.min_price_plex)} PLEX`}
+        {/if}
       {:else if livery.skin}
         In-game skin
       {:else}

@@ -458,7 +458,8 @@
   <div
     bind:this={host}
     class="canvas-host h-full w-full"
-    style:transform="translate({placement.x * 100}vw, {(placement.y ?? 0) * 100}svh) scale({placement.scale})"
+    style:transform="translate({placement.x * 100}vw, {(placement.y ?? 0) *
+    100}svh) scale({placement.scale})"
     style:opacity={1 - dim * DIM_OPACITY}
   ></div>
 </div>

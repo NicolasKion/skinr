@@ -60,9 +60,9 @@
     <a href="/" class="flex items-center gap-2 text-foreground/90 hover:text-foreground">
       <Logo class="size-[1.35rem]" />
       <!-- A phone's bar keeps the logo and gives the name's room to the areas. -->
-      <span class="hidden text-sm font-semibold tracking-tight sm:inline"
-        >skinr<span class="font-normal text-foreground/45">.space</span></span
-      >
+      <span class="hidden text-sm font-semibold tracking-tight sm:inline">
+        skinr<span class="font-normal text-foreground/45">.space</span>
+      </span>
     </a>
 
     <div class="ml-1 flex items-center gap-0.5 sm:ml-3">

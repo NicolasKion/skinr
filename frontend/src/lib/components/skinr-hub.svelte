@@ -147,9 +147,9 @@
             <a href="/skinr" class="hover:text-foreground">Paragon Hub</a> · Designer
           </p>
           <h1 class="display text-[clamp(2.75rem,6vw,5rem)]">
-            <span class="text-sheen inline-block" style:view-transition-name="designer-name"
-              >{hub.designer.name ?? 'Unknown capsuleer'}</span
-            >
+            <span class="text-sheen inline-block" style:view-transition-name="designer-name">
+              {hub.designer.name ?? 'Unknown capsuleer'}
+            </span>
           </h1>
           <p class="mt-2 text-muted-foreground" style:view-transition-name="designer-count">
             {hub.designer.designs}
@@ -196,8 +196,9 @@
                     <span
                       class="block text-sm font-medium"
                       style:view-transition-name={morphs ? 'designer-name' : undefined}
-                      >{designer.name ?? 'Unknown'}</span
                     >
+                      {designer.name ?? 'Unknown'}
+                    </span>
                     <span
                       class="block text-xs text-muted-foreground"
                       style:view-transition-name={morphs ? 'designer-count' : undefined}

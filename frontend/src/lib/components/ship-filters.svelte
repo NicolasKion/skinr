@@ -162,8 +162,9 @@
     {:else}
       <kbd
         class="mr-2.5 rounded-md border border-foreground/10 px-1.5 text-[0.65rem] text-muted-foreground"
-        >/</kbd
       >
+        /
+      </kbd>
     {/if}
   </label>
 </div>
